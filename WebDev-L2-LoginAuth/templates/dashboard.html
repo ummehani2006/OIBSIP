@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Protected Area{% endblock %}
+{% block shell_class %}auth-shell auth-shell-wide{% endblock %}
+
+{% block content %}
+<section class="dashboard-card" aria-labelledby="dashTitle">
+  <div class="dash-top">
+    <div class="dash-user">
+      <div class="avatar-badge" aria-hidden="true">
+        {{ user['identifier'][0]|upper }}
+      </div>
+      <div>
+        <span class="pill pill-success">Authenticated Session</span>
+        <h1 id="dashTitle">Welcome, {{ user['identifier'] }}</h1>
+        <p>You have successfully accessed the protected member dashboard.</p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+      <button type="submit" class="btn-logout">Logout</button>
+    </form>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-tile">
+      <span>Account Identifier</span>
+      <strong>{{ user['identifier'] }}</strong>
+    </div>
+    <div class="info-tile">
+      <span>User ID</span>
+      <strong>#{{ user['id'] }}</strong>
+    </div>
+    <div class="info-tile">
+      <span>Member Since</span>
+      <strong>{{ user['created_at'] }}</strong>
+    </div>
+    <div class="info-tile">
+      <span>Password Protection</span>
+      <strong>Salted Cryptographic Hash</strong>
+    </div>
+  </div>
+</section>
+{% endblock %}

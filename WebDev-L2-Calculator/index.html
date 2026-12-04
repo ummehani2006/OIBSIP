@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator — OASIS INFOBYTE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231e293b'/><text x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23f59e0b'>=</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calc-shell">
+    <section class="calculator" aria-label="Arithmetic Calculator">
+      <header class="calc-top">
+        <span class="calc-brand">OIBSIP · CALC</span>
+        <span class="calc-hint">Keyboard supported</span>
+      </header>
+
+      <div class="display" aria-live="polite">
+        <div id="historyLine" class="history-line" aria-label="Recent calculation"></div>
+        <div id="expressionDisplay" class="expression-line">0</div>
+        <div id="resultDisplay" class="result-line">0</div>
+      </div>
+
+      <div class="button-grid" role="group" aria-label="Calculator Keys">
+        <button type="button" class="btn btn-func span-2" data-action="clear">C</button>
+        <button type="button" class="btn btn-func" data-action="backspace" aria-label="Delete last character">&#9003;</button>
+        <button type="button" class="btn btn-op" data-op="/" aria-label="Divide">&divide;</button>
+
+        <button type="button" class="btn btn-num" data-num="7">7</button>
+        <button type="button" class="btn btn-num" data-num="8">8</button>
+        <button type="button" class="btn btn-num" data-num="9">9</button>
+        <button type="button" class="btn btn-op" data-op="*" aria-label="Multiply">&times;</button>
+
+        <button type="button" class="btn btn-num" data-num="4">4</button>
+        <button type="button" class="btn btn-num" data-num="5">5</button>
+        <button type="button" class="btn btn-num" data-num="6">6</button>
+        <button type="button" class="btn btn-op" data-op="-" aria-label="Subtract">&minus;</button>
+
+        <button type="button" class="btn btn-num" data-num="1">1</button>
+        <button type="button" class="btn btn-num" data-num="2">2</button>
+        <button type="button" class="btn btn-num" data-num="3">3</button>
+        <button type="button" class="btn btn-op" data-op="+" aria-label="Add">+</button>
+
+        <button type="button" class="btn btn-num span-2" data-num="0">0</button>
+        <button type="button" class="btn btn-num" data-decimal=".">.</button>
+        <button type="button" class="btn btn-eq" data-action="equals" aria-label="Equals">=</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

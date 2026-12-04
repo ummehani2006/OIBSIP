@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Register — AuthVault{% endblock %}
+{% block shell_class %}auth-shell auth-shell-wide{% endblock %}
+
+{% block content %}
+<div class="split-frame">
+  <aside class="brand-panel">
+    <div class="brand-top">
+      <span class="brand-badge">AuthVault · OIBSIP</span>
+      <h2>Create your secure account.</h2>
+      <p>
+        Enforces strong password rules on both client and server while checking
+        for duplicate usernames or emails.
+      </p>
+    </div>
+
+    <ul class="trust-list">
+      <li>
+        <strong>Password Policy</strong>
+        <span>Minimum 8 characters including at least 1 digit</span>
+      </li>
+      <li>
+        <strong>Duplicate Guard</strong>
+        <span>Unique identifier validation before account creation</span>
+      </li>
+      <li>
+        <strong>Instant Redirect</strong>
+        <span>Log in immediately after registration</span>
+      </li>
+    </ul>
+  </aside>
+
+  <section class="auth-card" aria-labelledby="registerTitle">
+    <header class="card-head">
+      <span class="pill">Create Account</span>
+      <h1 id="registerTitle">Register</h1>
+      <p>Choose a unique username or email and a strong password.</p>
+    </header>
+
+    <form method="POST" action="{{ url_for('register') }}" class="auth-form" id="registerForm" novalidate>
+      <div class="field">
+        <label for="identifier">Username or Email</label>
+        <input
+          type="text"
+          id="identifier"
+          name="identifier"
+          value="{{ identifier or '' }}"
+          placeholder="e.g., ummehani or name@example.com"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimum 8 characters, at least 1 number"
+            autocomplete="new-password"
+            required
+          />
+          <button type="button" class="toggle-pass" data-toggle-target="password" aria-label="Show password">
+            Show
+          </button>
+        </div>
+
+        <div class="strength-meter" aria-label="Password strength">
+          <div class="strength-track">
+            <div id="strengthFill" class="strength-fill"></div>
+          </div>
+          <span id="strengthLabel" class="strength-label">Enter a password</span>
+        </div>
+
+        <ul class="pw-checklist" aria-label="Password requirements">
+          <li id="ruleLength">At least 8 characters</li>
+          <li id="ruleDigit">At least 1 number (0&ndash;9)</li>
+        </ul>
+      </div>
+
+      <p id="clientError" class="client-error" role="alert"></p>
+
+      <button type="submit" class="btn-primary">Register</button>
+    </form>
+
+    <footer class="card-foot">
+      Already registered? <a href="{{ url_for('login') }}">Log in here</a>
+    </footer>
+  </section>
+</div>
+{% endblock %}

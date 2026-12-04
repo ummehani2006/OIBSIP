@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Login — AuthVault{% endblock %}
+{% block shell_class %}auth-shell auth-shell-wide{% endblock %}
+
+{% block content %}
+<div class="split-frame">
+  <aside class="brand-panel">
+    <div class="brand-top">
+      <span class="brand-badge">AuthVault · OIBSIP</span>
+      <h2>Protected access, built properly.</h2>
+      <p>
+        Session-based authentication backed by SQLite and salted cryptographic
+        password hashing.
+      </p>
+    </div>
+
+    <ul class="trust-list">
+      <li>
+        <strong>Hashed Credentials</strong>
+        <span>Passwords are never stored in plain text</span>
+      </li>
+      <li>
+        <strong>Protected Routes</strong>
+        <span>Direct dashboard access redirects without a valid session</span>
+      </li>
+      <li>
+        <strong>Generic Error Handling</strong>
+        <span>Never leaks whether username or password failed</span>
+      </li>
+    </ul>
+  </aside>
+
+  <section class="auth-card" aria-labelledby="loginTitle">
+    <header class="card-head">
+      <span class="pill">Member Access</span>
+      <h1 id="loginTitle">Welcome back</h1>
+      <p>Sign in with your username or email to open your dashboard.</p>
+    </header>
+
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form" id="loginForm" novalidate>
+      <div class="field">
+        <label for="identifier">Username or Email</label>
+        <input
+          type="text"
+          id="identifier"
+          name="identifier"
+          value="{{ identifier or '' }}"
+          placeholder="e.g., ummehani or name@example.com"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="toggle-pass" data-toggle-target="password" aria-label="Show password">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <p id="clientError" class="client-error" role="alert"></p>
+
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <footer class="card-foot">
+      New here? <a href="{{ url_for('register') }}">Create an account</a>
+    </footer>
+  </section>
+</div>
+{% endblock %}

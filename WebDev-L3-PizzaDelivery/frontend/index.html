@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PizzaCraft — Artisanal Pizza Delivery</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23d94826'/><text x='32' y='43' text-anchor='middle' font-size='32'>🍕</text></svg>" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <div id="root">
+    <!-- Displayed only when opened via a static preview server without Vite -->
+    <main style="min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#faf7f2;font-family:Segoe UI,system-ui,sans-serif;color:#1f1916;">
+      <section style="max-width:540px;width:100%;background:#fff;border:1px solid #e6ddd2;border-radius:20px;padding:2rem;box-shadow:0 18px 40px rgba(31,25,22,0.08);">
+        <span style="display:inline-block;padding:0.25rem 0.7rem;border-radius:999px;background:#fff0eb;color:#b23618;font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">PizzaCraft · MERN Full-Stack App</span>
+        <h1 style="margin:0.75rem 0 0.5rem;font-size:1.65rem;">Start Vite &amp; Express to Launch</h1>
+        <p style="margin:0 0 1rem;color:#655a52;line-height:1.6;">
+          This React + Vite application requires the development server rather than a static HTML preview:
+        </p>
+        <pre style="margin:0 0 1rem;padding:1rem;border-radius:12px;background:#1f1916;color:#faf7f2;font-size:0.84rem;overflow-x:auto;"># Terminal 1 — Backend API (port 5000)
+cd backend
+npm install
+npm run seed
+npm run dev
+
+# Terminal 2 — React Frontend (port 5173)
+cd frontend
+npm install
+npm run dev</pre>
+        <p style="margin:0 0 1rem;font-size:0.9rem;color:#655a52;">
+          Open the live full-stack app at <strong>http://127.0.0.1:5000</strong> (or <strong>http://localhost:5173</strong> when running Vite).
+        </p>
+        <a href="http://127.0.0.1:5000" style="display:inline-block;padding:0.75rem 1.25rem;border-radius:10px;background:#d94826;color:#fff;font-weight:700;text-decoration:none;">
+          Open Live PizzaCraft App &rarr;
+        </a>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

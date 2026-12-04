@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do Web App</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%234f46e5'/><text x='32' y='43' text-anchor='middle' font-size='32' fill='%23ffffff'>✓</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <span class="badge">Daily Planner</span>
+        <h1>TaskFlow To-Do</h1>
+        <p class="subtitle">Organize tasks, edit inline, and keep progress saved locally.</p>
+      </div>
+      <button type="button" id="clearCompletedBtn" class="btn-ghost" hidden>
+        Clear Completed
+      </button>
+    </header>
+
+    <form id="taskForm" class="task-form" novalidate>
+      <div class="input-wrap">
+        <label for="taskInput" class="sr-only">New task description</label>
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="What needs to get done today?"
+          maxlength="140"
+          autocomplete="off"
+        />
+        <select id="prioritySelect" aria-label="Task priority" class="priority-select">
+          <option value="Normal" selected>Normal</option>
+          <option value="High">High Priority</option>
+          <option value="Urgent">Urgent</option>
+        </select>
+        <button type="submit" class="btn-add">Add Task</button>
+      </div>
+      <p id="formFeedback" class="feedback-msg" role="alert" aria-live="polite"></p>
+      <div class="progress-wrap" aria-label="Overall task progress">
+        <div class="progress-head">
+          <span>Daily Progress</span>
+          <strong id="progressText">0 of 0 completed (0%)</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+      </div>
+    </form>
+
+    <section class="lists-grid" aria-label="Task Lists">
+      <!-- Pending Tasks -->
+      <div class="list-panel">
+        <div class="list-header">
+          <h2>Pending Tasks</h2>
+          <span id="pendingCount" class="count-pill">0 pending</span>
+        </div>
+        <ul id="pendingList" class="task-list" aria-live="polite"></ul>
+        <p id="pendingEmpty" class="empty-state">
+          No pending tasks yet — add a task above to get started!
+        </p>
+      </div>
+
+      <!-- Completed Tasks -->
+      <div class="list-panel">
+        <div class="list-header">
+          <h2>Completed Tasks</h2>
+          <span id="completedCount" class="count-pill count-done">0 completed</span>
+        </div>
+        <ul id="completedList" class="task-list" aria-live="polite"></ul>
+        <p id="completedEmpty" class="empty-state">
+          Completed tasks will appear here once you check them off.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

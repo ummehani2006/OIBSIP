@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter — Celsius, Fahrenheit &amp; Kelvin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230284c7'/><text x='32' y='43' text-anchor='middle' font-size='32'>🌡️</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="converter-card" aria-labelledby="appTitle">
+      <header class="card-header">
+        <span class="pill">Thermodynamic Utility</span>
+        <h1 id="appTitle">Temperature Converter</h1>
+        <p>Convert accurately between Celsius, Fahrenheit, and Kelvin with instant absolute-zero checks.</p>
+      </header>
+
+      <div class="preset-row" aria-label="Quick temperature presets">
+        <button type="button" class="preset-btn" data-preset="0" data-unit="C">Freezing (0 &deg;C)</button>
+        <button type="button" class="preset-btn" data-preset="22" data-unit="C">Room (22 &deg;C)</button>
+        <button type="button" class="preset-btn" data-preset="98.6" data-unit="F">Body (98.6 &deg;F)</button>
+        <button type="button" class="preset-btn" data-preset="373.15" data-unit="K">Boiling (373.15 K)</button>
+      </div>
+
+      <form id="converterForm" class="converter-form" novalidate>
+        <div class="field-group">
+          <label for="tempInput">Temperature Value</label>
+          <input
+            type="text"
+            id="tempInput"
+            name="tempInput"
+            inputmode="decimal"
+            placeholder="e.g., 25 or -40"
+            autocomplete="off"
+            aria-describedby="inputError"
+          />
+          <p id="inputError" class="error-msg" role="alert" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="field-group unit-fieldset">
+          <legend>Input Unit</legend>
+          <div class="radio-row">
+            <label class="radio-chip">
+              <input type="radio" name="fromUnit" value="C" checked />
+              <span>Celsius (&deg;C)</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="fromUnit" value="F" />
+              <span>Fahrenheit (&deg;F)</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="fromUnit" value="K" />
+              <span>Kelvin (K)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="toUnit">Target Output Unit</label>
+          <select id="toUnit" name="toUnit">
+            <option value="F" selected>Fahrenheit (&deg;F)</option>
+            <option value="C">Celsius (&deg;C)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+
+        <div class="action-row">
+          <button type="submit" id="convertBtn" class="btn-convert">Convert</button>
+          <button type="button" id="swapBtn" class="btn-secondary">Swap Units</button>
+        </div>
+      </form>
+
+      <section class="results-panel" aria-live="polite" aria-label="Conversion Results">
+        <div class="primary-result">
+          <span class="result-label">Converted Result</span>
+          <strong id="primaryOutput" class="result-value">--</strong>
+          <div class="thermal-bar-wrap">
+            <div class="thermal-bar-track">
+              <div id="thermalFill" class="thermal-bar-fill"></div>
+            </div>
+            <span id="thermalState" class="thermal-state">Enter a value to inspect scale</span>
+          </div>
+        </div>
+
+        <div class="all-units-grid">
+          <div class="unit-box">
+            <span>Celsius</span>
+            <strong id="celsiusOut">-- &deg;C</strong>
+          </div>
+          <div class="unit-box">
+            <span>Fahrenheit</span>
+            <strong id="fahrenheitOut">-- &deg;F</strong>
+          </div>
+          <div class="unit-box">
+            <span>Kelvin</span>
+            <strong id="kelvinOut">-- K</strong>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
